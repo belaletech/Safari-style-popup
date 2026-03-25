@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Card Payment Test</title>
+<title>Card Payment</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -14,30 +14,32 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 20px;
   }
 
   .container {
     background: #fff;
     border-radius: 16px;
     padding: 32px;
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
     box-shadow: 0 4px 24px rgba(0,0,0,0.1);
   }
 
   h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
   .subtitle { font-size: 13px; color: #888; margin-bottom: 24px; }
 
-  .badge {
-    display: inline-block;
-    background: #fff3cd;
-    color: #856404;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
-    border-radius: 20px;
-    border: 1px solid #ffc107;
-    margin-bottom: 20px;
+  .tip-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    color: #1e40af;
+    margin-bottom: 22px;
+    line-height: 1.6;
   }
+  .tip-box strong { display: block; margin-bottom: 2px; font-size: 13px; }
 
   .field { margin-bottom: 16px; }
 
@@ -51,15 +53,16 @@
 
   input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 13px 14px;
     border: 1.5px solid #e0e0e0;
     border-radius: 10px;
-    font-size: 15px;
+    font-size: 16px;
     color: #1a1a2e;
     font-family: inherit;
     outline: none;
     transition: border-color 0.2s, box-shadow 0.2s;
     background: #fafafa;
+    -webkit-appearance: none;
   }
   input:focus {
     border-color: #4f46e5;
@@ -78,20 +81,20 @@
 
   .pay-btn {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     background: #4f46e5;
     color: #fff;
     border: none;
     border-radius: 10px;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 600;
     cursor: pointer;
     margin-top: 8px;
     font-family: inherit;
-    transition: background 0.2s, transform 0.1s;
+    transition: background 0.2s;
+    -webkit-appearance: none;
   }
-  .pay-btn:hover { background: #4338ca; }
-  .pay-btn:active { transform: scale(0.98); }
+  .pay-btn:active { background: #4338ca; }
 
   .session-count {
     text-align: center;
@@ -101,122 +104,11 @@
   }
   .session-count span { font-weight: 700; color: #4f46e5; }
 
-  /* ===== SAFARI POPUP ===== */
-  .overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.35);
-    z-index: 200;
-    align-items: flex-end;
-    justify-content: center;
-  }
-  .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
-
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
-  .action-sheet {
-    width: 100%;
-    max-width: 500px;
-    padding: 0 10px 30px;
-    animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-  }
-
-  @keyframes slideUp {
-    from { transform: translateY(100%); }
-    to { transform: translateY(0); }
-  }
-
-  /* Top card — info + buttons */
-  .sheet-top {
-    background: rgba(242, 242, 247, 0.95);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 8px;
-  }
-
-  .sheet-info {
-    padding: 20px 16px 16px;
-    text-align: center;
-  }
-
-  .sheet-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #000;
-    margin-bottom: 6px;
-    line-height: 1.4;
-  }
-
-  .sheet-body {
-    font-size: 13px;
-    color: rgba(60, 60, 67, 0.75);
-    line-height: 1.5;
-    margin-bottom: 4px;
-  }
-
-  .sheet-note {
-    font-size: 13px;
-    color: rgba(60, 60, 67, 0.75);
-    line-height: 1.5;
-  }
-
-  .sheet-sep {
-    height: 0.5px;
-    background: rgba(60, 60, 67, 0.29);
-    margin: 0;
-  }
-
-  .sheet-action-btn {
-    width: 100%;
-    padding: 17px 16px;
-    background: transparent;
-    border: none;
-    color: #007aff;
-    font-size: 20px;
-    font-weight: 400;
-    cursor: pointer;
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    display: block;
-    transition: background 0.15s;
-  }
-  .sheet-action-btn:active { background: rgba(0,0,0,0.08); }
-
-  /* Bottom cancel card */
-  .sheet-cancel {
-    background: rgba(242, 242, 247, 0.95);
-    backdrop-filter: blur(40px);
-    -webkit-backdrop-filter: blur(40px);
-    border-radius: 14px;
-    overflow: hidden;
-  }
-
-  .sheet-cancel-btn {
-    width: 100%;
-    padding: 18px 16px;
-    background: transparent;
-    border: none;
-    color: #007aff;
-    font-size: 20px;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    display: block;
-    transition: background 0.15s;
-  }
-  .sheet-cancel-btn:active { background: rgba(0,0,0,0.08); }
-
-  /* Session log */
   .log-section {
     margin-top: 24px;
     border-top: 1px solid #eee;
     padding-top: 16px;
   }
-
   .log-title {
     font-size: 12px;
     font-weight: 700;
@@ -225,7 +117,6 @@
     letter-spacing: 0.8px;
     margin-bottom: 10px;
   }
-
   .log-list {
     max-height: 140px;
     overflow-y: auto;
@@ -233,7 +124,6 @@
     flex-direction: column;
     gap: 6px;
   }
-
   .log-item {
     display: flex;
     align-items: center;
@@ -243,13 +133,7 @@
     font-size: 12px;
   }
   .log-item.success { background: #f0fdf4; color: #166534; }
-  .log-item.declined { background: #fff7f7; color: #991b1b; }
-  .log-item.cancelled { background: #f8f8f8; color: #555; }
-
-  .log-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-  .success .log-dot { background: #22c55e; }
-  .declined .log-dot { background: #ef4444; }
-  .cancelled .log-dot { background: #aaa; }
+  .log-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; background: #22c55e; }
 
   .clear-btn {
     width: 100%;
@@ -263,38 +147,83 @@
     margin-top: 10px;
     font-family: inherit;
   }
-  .clear-btn:hover { background: #f5f5f5; color: #666; }
 </style>
 </head>
 <body>
 
 <div class="container">
   <h2>💳 Card Payment</h2>
-  <p class="subtitle">Testing mode — popup appears every time</p>
-  <div class="badge">🧪 Test Mode — Multiple Sessions</div>
+  <p class="subtitle">Open in Safari on iPhone for real popup</p>
 
-  <div class="field">
-    <label>Card Number</label>
-    <input type="text" id="cardNumber" placeholder="4111 1111 1111 1111" maxlength="19" oninput="formatCard(this)" />
+  <div class="tip-box">
+    <strong>📱 For Real Safari Popup:</strong>
+    iPhone → Settings → Safari → AutoFill → Saved Credit Cards → ON
   </div>
 
-  <div class="field">
-    <label>Cardholder Name</label>
-    <input type="text" id="cardName" placeholder="John Smith" />
-  </div>
+  <!-- 
+    IMPORTANT: autocomplete attributes are set correctly
+    so Safari detects this as a real payment form
+    and shows its native "Remember Card" popup
+  -->
+  <form id="payForm" autocomplete="on" onsubmit="handleSubmit(event)">
 
-  <div class="row">
     <div class="field">
-      <label>Expiry (MM/YY)</label>
-      <input type="text" id="expiry" placeholder="12/27" maxlength="5" oninput="formatExpiry(this)" />
+      <label for="ccName">Cardholder Name</label>
+      <input
+        type="text"
+        id="ccName"
+        name="ccname"
+        placeholder="John Smith"
+        autocomplete="cc-name"
+        inputmode="text"
+      />
     </div>
-    <div class="field">
-      <label>CVV</label>
-      <input type="password" id="cvv" placeholder="•••" maxlength="4" />
-    </div>
-  </div>
 
-  <button class="pay-btn" onclick="submitCard()">Pay Now &rarr;</button>
+    <div class="field">
+      <label for="ccNumber">Card Number</label>
+      <input
+        type="text"
+        id="ccNumber"
+        name="cardnumber"
+        placeholder="4111 1111 1111 1111"
+        autocomplete="cc-number"
+        inputmode="numeric"
+        maxlength="19"
+        oninput="formatCard(this)"
+      />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="ccExp">Expiry (MM/YY)</label>
+        <input
+          type="text"
+          id="ccExp"
+          name="cc-exp"
+          placeholder="12/27"
+          autocomplete="cc-exp"
+          inputmode="numeric"
+          maxlength="5"
+          oninput="formatExpiry(this)"
+        />
+      </div>
+      <div class="field">
+        <label for="ccCsc">CVV</label>
+        <input
+          type="text"
+          id="ccCsc"
+          name="cvc"
+          placeholder="123"
+          autocomplete="cc-csc"
+          inputmode="numeric"
+          maxlength="4"
+        />
+      </div>
+    </div>
+
+    <button type="submit" class="pay-btn">Pay Now →</button>
+
+  </form>
 
   <div class="session-count">
     Sessions run: <span id="sessionCount">0</span>
@@ -307,29 +236,6 @@
   </div>
 </div>
 
-<!-- SAFARI-STYLE POPUP -->
-<div class="overlay" id="overlay">
-  <div class="action-sheet">
-
-    <div class="sheet-top">
-      <div class="sheet-info">
-        <div class="sheet-title">Would you like Safari to remember this credit card?</div>
-        <div class="sheet-body">Your name, card number, and expiration date will be saved to your Keychain.</div>
-        <div class="sheet-note">You can edit or remove saved cards in Settings.</div>
-      </div>
-      <div class="sheet-sep"></div>
-      <button class="sheet-action-btn" onclick="rememberCard()">Remember Card</button>
-      <div class="sheet-sep"></div>
-      <button class="sheet-action-btn" onclick="neverCard()">Never for This Card</button>
-    </div>
-
-    <div class="sheet-cancel">
-      <button class="sheet-cancel-btn" onclick="notNow()">Not Now</button>
-    </div>
-
-  </div>
-</div>
-
 <script>
   let sessionCount = 0;
 
@@ -337,7 +243,7 @@
     let val = input.value.replace(/\D/g, '').substring(0, 16);
     input.value = val.replace(/(.{4})/g, '$1 ').trim();
     input.classList.remove('error');
-    removeErr('cardNumber');
+    removeErr('ccNumber');
   }
 
   function formatExpiry(input) {
@@ -345,7 +251,7 @@
     if (val.length >= 3) val = val.substring(0, 2) + '/' + val.substring(2);
     input.value = val;
     input.classList.remove('error');
-    removeErr('expiry');
+    removeErr('ccExp');
   }
 
   function luhn(num) {
@@ -356,14 +262,6 @@
       sum += d; even = !even;
     }
     return sum % 10 === 0;
-  }
-
-  function getCardType(num) {
-    if (/^4/.test(num)) return 'Visa';
-    if (/^5[1-5]/.test(num)) return 'Mastercard';
-    if (/^3[47]/.test(num)) return 'Amex';
-    if (/^6/.test(num)) return 'Discover';
-    return null;
   }
 
   function showErr(id, msg) {
@@ -382,68 +280,55 @@
     if (e) e.remove();
   }
 
-  function submitCard() {
-    const num = document.getElementById('cardNumber').value.replace(/\s/g, '');
-    const name = document.getElementById('cardName').value.trim();
-    const exp = document.getElementById('expiry').value;
-    const cvv = document.getElementById('cvv').value;
+  function handleSubmit(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('ccName').value.trim();
+    const num  = document.getElementById('ccNumber').value.replace(/\s/g, '');
+    const exp  = document.getElementById('ccExp').value;
+    const csc  = document.getElementById('ccCsc').value;
     let ok = true;
 
-    ['cardNumber','cardName','expiry','cvv'].forEach(removeErr);
+    ['ccName','ccNumber','ccExp','ccCsc'].forEach(removeErr);
+
+    if (!name) { showErr('ccName', 'Cardholder name is required.'); ok = false; }
 
     if (num.length < 13 || !luhn(num)) {
-      showErr('cardNumber', 'Invalid card number. Please enter a valid card number.'); ok = false;
-    } else if (!getCardType(num)) {
-      showErr('cardNumber', 'Card type not recognized.'); ok = false;
+      showErr('ccNumber', 'Invalid card number.'); ok = false;
     }
 
-    if (!name) { showErr('cardName', 'Cardholder name is required.'); ok = false; }
-
     if (exp.length < 5) {
-      showErr('expiry', 'Please enter expiry date.'); ok = false;
+      showErr('ccExp', 'Enter expiry date.'); ok = false;
     } else {
       const [mm, yy] = exp.split('/').map(Number);
       const now = new Date();
-      if (mm < 1 || mm > 12) { showErr('expiry', 'Month must be between 01 and 12.'); ok = false; }
+      if (mm < 1 || mm > 12) { showErr('ccExp', 'Month must be 01–12.'); ok = false; }
       else if (new Date(2000 + yy, mm - 1) < new Date(now.getFullYear(), now.getMonth())) {
-        showErr('expiry', 'This card has expired.'); ok = false;
+        showErr('ccExp', 'Card has expired.'); ok = false;
       }
     }
 
-    if (cvv.length < 3) { showErr('cvv', 'CVV must be 3 or 4 digits.'); ok = false; }
+    if (csc.length < 3) { showErr('ccCsc', 'CVV must be 3–4 digits.'); ok = false; }
 
     if (!ok) return;
 
-    document.getElementById('overlay').classList.add('show');
-  }
-
-  function rememberCard() {
-    document.getElementById('overlay').classList.remove('show');
+    // Submit the form — this triggers Safari's native "Remember Card" popup
     sessionCount++;
     document.getElementById('sessionCount').textContent = sessionCount;
-    addLog('success', `Session #${sessionCount} — Card remembered`);
+    addLog(`Session #${sessionCount} — Form submitted`);
+
+    // Reset form so it can be tested again
+    setTimeout(() => {
+      document.getElementById('payForm').reset();
+    }, 500);
   }
 
-  function neverCard() {
-    document.getElementById('overlay').classList.remove('show');
-    sessionCount++;
-    document.getElementById('sessionCount').textContent = sessionCount;
-    addLog('declined', `Session #${sessionCount} — Never for this card`);
-  }
-
-  function notNow() {
-    document.getElementById('overlay').classList.remove('show');
-    sessionCount++;
-    document.getElementById('sessionCount').textContent = sessionCount;
-    addLog('cancelled', `Session #${sessionCount} — Not now`);
-  }
-
-  function addLog(type, msg) {
+  function addLog(msg) {
     const section = document.getElementById('logSection');
     const list = document.getElementById('logList');
     section.style.display = 'block';
     const item = document.createElement('div');
-    item.className = `log-item ${type}`;
+    item.className = 'log-item success';
     item.innerHTML = `<span class="log-dot"></span>${msg}`;
     list.prepend(item);
   }
