@@ -24,18 +24,8 @@
     box-shadow: 0 4px 24px rgba(0,0,0,0.1);
   }
 
-  h2 {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1a1a2e;
-    margin-bottom: 6px;
-  }
-
-  .subtitle {
-    font-size: 13px;
-    color: #888;
-    margin-bottom: 24px;
-  }
+  h2 { font-size: 22px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+  .subtitle { font-size: 13px; color: #888; margin-bottom: 24px; }
 
   .badge {
     display: inline-block;
@@ -81,11 +71,7 @@
     box-shadow: 0 0 0 3px rgba(239,68,68,0.12);
   }
 
-  .err-msg {
-    color: #ef4444;
-    font-size: 12px;
-    margin-top: 4px;
-  }
+  .err-msg { color: #ef4444; font-size: 12px; margin-top: 4px; }
 
   .row { display: flex; gap: 12px; }
   .row .field { flex: 1; }
@@ -113,98 +99,116 @@
     font-size: 13px;
     color: #888;
   }
-  .session-count span {
-    font-weight: 700;
-    color: #4f46e5;
-  }
+  .session-count span { font-weight: 700; color: #4f46e5; }
 
-  /* ===== POPUP ===== */
+  /* ===== SAFARI POPUP ===== */
   .overlay {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.45);
+    background: rgba(0,0,0,0.35);
     z-index: 200;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    animation: fadeIn 0.18s ease;
   }
-  .overlay.show { display: flex; }
+  .overlay.show { display: flex; animation: fadeIn 0.2s ease; }
 
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-  .popup {
-    background: #fff;
-    border-radius: 16px;
-    padding: 28px 24px 20px;
-    width: 320px;
-    text-align: center;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-    animation: popIn 0.25s cubic-bezier(0.34,1.5,0.64,1);
+  .action-sheet {
+    width: 100%;
+    max-width: 500px;
+    padding: 0 10px 30px;
+    animation: slideUp 0.3s cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  @keyframes popIn {
-    from { transform: scale(0.85); opacity: 0; }
-    to { transform: scale(1); opacity: 1; }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 
-  .popup-icon { font-size: 42px; margin-bottom: 12px; }
-
-  .popup-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: #1a1a2e;
+  /* Top card — info + buttons */
+  .sheet-top {
+    background: rgba(242, 242, 247, 0.95);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-radius: 14px;
+    overflow: hidden;
     margin-bottom: 8px;
   }
 
-  .popup-card-info {
-    background: #f0f4f8;
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin: 12px 0 16px;
-    text-align: left;
-    font-size: 13px;
-    color: #555;
-    line-height: 1.8;
+  .sheet-info {
+    padding: 20px 16px 16px;
+    text-align: center;
   }
-  .popup-card-info strong { color: #1a1a2e; }
 
-  .popup-desc {
+  .sheet-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .sheet-body {
     font-size: 13px;
-    color: #777;
-    margin-bottom: 20px;
+    color: rgba(60, 60, 67, 0.75);
+    line-height: 1.5;
+    margin-bottom: 4px;
+  }
+
+  .sheet-note {
+    font-size: 13px;
+    color: rgba(60, 60, 67, 0.75);
     line-height: 1.5;
   }
 
-  .popup-actions { display: flex; flex-direction: column; gap: 8px; }
+  .sheet-sep {
+    height: 0.5px;
+    background: rgba(60, 60, 67, 0.29);
+    margin: 0;
+  }
 
-  .btn-confirm {
-    padding: 13px;
-    background: #4f46e5;
-    color: #fff;
+  .sheet-action-btn {
+    width: 100%;
+    padding: 17px 16px;
+    background: transparent;
     border: none;
-    border-radius: 10px;
-    font-size: 15px;
+    color: #007aff;
+    font-size: 20px;
+    font-weight: 400;
+    cursor: pointer;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: block;
+    transition: background 0.15s;
+  }
+  .sheet-action-btn:active { background: rgba(0,0,0,0.08); }
+
+  /* Bottom cancel card */
+  .sheet-cancel {
+    background: rgba(242, 242, 247, 0.95);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .sheet-cancel-btn {
+    width: 100%;
+    padding: 18px 16px;
+    background: transparent;
+    border: none;
+    color: #007aff;
+    font-size: 20px;
     font-weight: 600;
     cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s;
+    text-align: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    display: block;
+    transition: background 0.15s;
   }
-  .btn-confirm:hover { background: #4338ca; }
-
-  .btn-decline {
-    padding: 13px;
-    background: #f5f5f5;
-    color: #555;
-    border: none;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    font-family: inherit;
-    transition: background 0.2s;
-  }
-  .btn-decline:hover { background: #e8e8e8; }
+  .sheet-cancel-btn:active { background: rgba(0,0,0,0.08); }
 
   /* Session log */
   .log-section {
@@ -237,18 +241,15 @@
     padding: 8px 10px;
     border-radius: 8px;
     font-size: 12px;
-    background: #f8f8f8;
   }
   .log-item.success { background: #f0fdf4; color: #166534; }
   .log-item.declined { background: #fff7f7; color: #991b1b; }
+  .log-item.cancelled { background: #f8f8f8; color: #555; }
 
-  .log-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
+  .log-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
   .success .log-dot { background: #22c55e; }
   .declined .log-dot { background: #ef4444; }
+  .cancelled .log-dot { background: #aaa; }
 
   .clear-btn {
     width: 100%;
@@ -306,17 +307,26 @@
   </div>
 </div>
 
-<!-- POPUP -->
+<!-- SAFARI-STYLE POPUP -->
 <div class="overlay" id="overlay">
-  <div class="popup">
-    <div class="popup-icon">🔐</div>
-    <div class="popup-title">Confirm Payment</div>
-    <div class="popup-card-info" id="popupCardInfo"></div>
-    <div class="popup-desc">Do you want to complete the payment with this card?</div>
-    <div class="popup-actions">
-      <button class="btn-confirm" onclick="confirmPayment()">✅ Confirm Payment</button>
-      <button class="btn-decline" onclick="declinePayment()">❌ Cancel</button>
+  <div class="action-sheet">
+
+    <div class="sheet-top">
+      <div class="sheet-info">
+        <div class="sheet-title">Would you like Safari to remember this credit card?</div>
+        <div class="sheet-body">Your name, card number, and expiration date will be saved to your Keychain.</div>
+        <div class="sheet-note">You can edit or remove saved cards in Settings.</div>
+      </div>
+      <div class="sheet-sep"></div>
+      <button class="sheet-action-btn" onclick="rememberCard()">Remember Card</button>
+      <div class="sheet-sep"></div>
+      <button class="sheet-action-btn" onclick="neverCard()">Never for This Card</button>
     </div>
+
+    <div class="sheet-cancel">
+      <button class="sheet-cancel-btn" onclick="notNow()">Not Now</button>
+    </div>
+
   </div>
 </div>
 
@@ -349,10 +359,10 @@
   }
 
   function getCardType(num) {
-    if (/^4/.test(num)) return '💳 Visa';
-    if (/^5[1-5]/.test(num)) return '💳 Mastercard';
-    if (/^3[47]/.test(num)) return '💳 Amex';
-    if (/^6/.test(num)) return '💳 Discover';
+    if (/^4/.test(num)) return 'Visa';
+    if (/^5[1-5]/.test(num)) return 'Mastercard';
+    if (/^3[47]/.test(num)) return 'Amex';
+    if (/^6/.test(num)) return 'Discover';
     return null;
   }
 
@@ -366,6 +376,7 @@
 
   function removeErr(id) {
     const el = document.getElementById(id);
+    if (!el) return;
     el.classList.remove('error');
     const e = el.parentNode.querySelector('.err-msg');
     if (e) e.remove();
@@ -378,12 +389,12 @@
     const cvv = document.getElementById('cvv').value;
     let ok = true;
 
-    removeErr('cardNumber'); removeErr('cardName'); removeErr('expiry'); removeErr('cvv');
+    ['cardNumber','cardName','expiry','cvv'].forEach(removeErr);
 
     if (num.length < 13 || !luhn(num)) {
       showErr('cardNumber', 'Invalid card number. Please enter a valid card number.'); ok = false;
     } else if (!getCardType(num)) {
-      showErr('cardNumber', 'Card type not recognized. Visa, Mastercard, Amex and Discover are supported.'); ok = false;
+      showErr('cardNumber', 'Card type not recognized.'); ok = false;
     }
 
     if (!name) { showErr('cardName', 'Cardholder name is required.'); ok = false; }
@@ -394,7 +405,7 @@
       const [mm, yy] = exp.split('/').map(Number);
       const now = new Date();
       if (mm < 1 || mm > 12) { showErr('expiry', 'Month must be between 01 and 12.'); ok = false; }
-      else if (new Date(2000+yy, mm-1) < new Date(now.getFullYear(), now.getMonth())) {
+      else if (new Date(2000 + yy, mm - 1) < new Date(now.getFullYear(), now.getMonth())) {
         showErr('expiry', 'This card has expired.'); ok = false;
       }
     }
@@ -403,29 +414,28 @@
 
     if (!ok) return;
 
-    const masked = '**** **** **** ' + num.slice(-4);
-    const type = getCardType(num);
-    document.getElementById('popupCardInfo').innerHTML =
-      `<strong>Card:</strong> ${masked}<br>
-       <strong>Type:</strong> ${type}<br>
-       <strong>Name:</strong> ${name}<br>
-       <strong>Expiry:</strong> ${exp}`;
-
     document.getElementById('overlay').classList.add('show');
   }
 
-  function confirmPayment() {
+  function rememberCard() {
     document.getElementById('overlay').classList.remove('show');
     sessionCount++;
     document.getElementById('sessionCount').textContent = sessionCount;
-    addLog('success', `Session #${sessionCount} — Payment confirmed`);
+    addLog('success', `Session #${sessionCount} — Card remembered`);
   }
 
-  function declinePayment() {
+  function neverCard() {
     document.getElementById('overlay').classList.remove('show');
     sessionCount++;
     document.getElementById('sessionCount').textContent = sessionCount;
-    addLog('declined', `Session #${sessionCount} — Payment cancelled`);
+    addLog('declined', `Session #${sessionCount} — Never for this card`);
+  }
+
+  function notNow() {
+    document.getElementById('overlay').classList.remove('show');
+    sessionCount++;
+    document.getElementById('sessionCount').textContent = sessionCount;
+    addLog('cancelled', `Session #${sessionCount} — Not now`);
   }
 
   function addLog(type, msg) {
